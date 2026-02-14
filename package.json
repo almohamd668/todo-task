@@ -1,0 +1,27 @@
+{
+  "name": "todo-neon",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:build": "tsc -p tsconfig.test.json",
+    "test": "npm run test:build && node --test .tmp-test/features/tasks/__tests__/taskState.test.js"
+  },
+  "dependencies": {
+    "agents-portal": "file:../..",
+    "framer-motion": "^12.23.24",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.1",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.7"
+  }
+}
