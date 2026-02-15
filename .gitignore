@@ -1,13 +1,3 @@
-node_modules/
-dist/
-.env
-/.pnp
-.turbo
-coverage/
-/.vite
-*.log
-/.idea
-/.vscode
-/.DS_Storenode_modules
+node_modules
 dist
 .tmp-test

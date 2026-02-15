@@ -9,6 +9,15 @@ type TaskCardProps = {
   onRequestDelete: (id: string) => void;
 };
 
+const iconButtonDangerClass =
+  "rounded-lg border border-[rgba(239,68,68,0.35)] bg-transparent px-[9px] py-[6px] text-[#ffb4b4] transition duration-200 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(239,68,68,0.4)]";
+
+const primarySoftButtonClass =
+  "rounded-[10px] border border-[rgba(169,91,242,0.42)] bg-[rgba(140,43,238,0.22)] px-[13px] py-[9px] font-semibold text-[#efe9ff] transition duration-200 ease-out hover:-translate-y-px active:translate-y-0";
+
+const outlineButtonClass =
+  "rounded-[10px] border border-border-soft bg-transparent px-[13px] py-[9px] font-semibold text-text-main transition duration-200 ease-out hover:-translate-y-px active:translate-y-0";
+
 export function TaskCard({ task, index, onToggle, onRequestDelete }: TaskCardProps) {
   const reduceMotion = useReducedMotion();
 
@@ -34,21 +43,34 @@ export function TaskCard({ task, index, onToggle, onRequestDelete }: TaskCardPro
         delay: reduceMotion ? 0 : Math.min(index * 0.025, 0.16),
       }}
       whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
-      className={
-        task.completed
-          ? "group relative overflow-hidden border border-[var(--border-soft)] rounded-xl p-3 shadow-[0_8px_24px_rgba(0,0,0,0.24)] border-l-4 border-l-[var(--primary)] opacity-90"
-          : "group relative overflow-hidden border border-[var(--border-soft)] rounded-xl p-3 shadow-[0_8px_24px_rgba(0,0,0,0.24)] border-l-4 border-l-[var(--cyan)]"
-      }
+      className={[
+        "group relative overflow-hidden rounded-[14px] border border-border-soft border-l-[3px] bg-[rgba(25,16,34,0.7)] p-[11px] shadow-[0_8px_24px_rgba(0,0,0,0.24)] max-[420px]:p-2.5",
+        task.completed ? "border-l-primary opacity-[0.82]" : "border-l-cyan",
+      ].join(" ")}
     >
-      <div className={task.completed ? "absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-200 group-hover:opacity-100 bg-[linear-gradient(90deg,_rgba(140,43,238,0.09),_transparent_40%)]" : "absolute inset-0 opacity-0 pointer-events-none transition-opacity duration-200 group-hover:opacity-100 bg-[linear-gradient(90deg,_rgba(0,217,255,0.08),_transparent_40%)]"} />
+      <div
+        className={[
+          "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200",
+          task.completed
+            ? "bg-[linear-gradient(90deg,rgba(140,43,238,0.09),transparent_40%)] group-hover:opacity-100"
+            : "bg-[linear-gradient(90deg,rgba(0,217,255,0.08),transparent_40%)] group-hover:opacity-100",
+        ].join(" ")}
+      />
 
-      <div className="flex justify-between gap-2 mb-2">
-        <span className={task.completed ? "inline-flex items-center rounded-full px-3 py-1 text-[0.76rem] font-semibold text-[#cfb4ff] border-[rgba(169,91,242,0.5)] bg-[rgba(140,43,238,0.1)] shadow-[0_0_10px_rgba(140,43,238,0.18)]" : "inline-flex items-center rounded-full px-3 py-1 text-[0.76rem] font-semibold text-[var(--cyan)] border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] shadow-[0_0_10px_rgba(0,217,255,0.2)]"}>
+      <div className="relative mb-2 flex justify-between gap-2">
+        <span
+          className={[
+            "rounded-full border px-2.5 py-1.5 text-[0.76rem] font-semibold",
+            task.completed
+              ? "border-[rgba(169,91,242,0.5)] bg-[rgba(140,43,238,0.1)] text-[#cfb4ff] shadow-[0_0_10px_rgba(140,43,238,0.18)]"
+              : "border-[rgba(0,217,255,0.5)] bg-[rgba(0,217,255,0.08)] text-cyan shadow-[0_0_10px_rgba(0,217,255,0.2)]",
+          ].join(" ")}
+        >
           {task.completed ? "Done" : "Active"}
         </span>
         <button
           type="button"
-          className="border border-[rgba(239,68,68,0.35)] text-[#ffb4b4] rounded-md px-2 py-1 bg-transparent cursor-pointer"
+          className={iconButtonDangerClass}
           onClick={() => onRequestDelete(task.id)}
           aria-label={`Delete ${task.title}`}
         >
@@ -56,25 +78,33 @@ export function TaskCard({ task, index, onToggle, onRequestDelete }: TaskCardPro
         </button>
       </div>
 
-      <h3 className={task.completed ? "m-0 text-base font-semibold line-through text-[#aea0cb]" : "m-0 text-base font-semibold"}>{task.title}</h3>
+      <h3
+        className={[
+          "relative m-0 text-base",
+          task.completed ? "text-[#aea0cb] line-through" : "text-text-main",
+        ].join(" ")}
+      >
+        {task.title}
+      </h3>
 
       {task.description ? (
-        <p className={task.completed ? "my-2 text-[0.9rem] leading-6 text-[#9e92b7]" : "my-2 text-[0.9rem] leading-6 text-[color:#c8bbde]"}>
+        <p
+          className={[
+            "relative mb-2.5 mt-[7px] text-[0.9rem] leading-[1.4]",
+            task.completed ? "text-[#9e92b7]" : "text-[#c8bbde]",
+          ].join(" ")}
+        >
           {task.description}
         </p>
       ) : (
-        <p className="my-2 text-[0.9rem] leading-6 text-[#857a9d] italic">No description</p>
+        <p className="relative mb-2.5 mt-[7px] text-[0.9rem] italic text-[#857a9d]">No description</p>
       )}
 
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--border-soft)] pt-2">
-        <span className="text-[var(--text-muted)] text-sm">{createdLabel}</span>
+      <div className="relative flex items-center justify-between gap-2 border-t border-border-soft pt-[9px] max-[420px]:flex-col max-[420px]:items-start">
+        <span className="text-[0.78rem] text-text-muted">{createdLabel}</span>
         <button
           type="button"
-          className={
-            task.completed
-              ? "inline-flex items-center px-3 py-2 rounded-lg font-semibold text-[var(--text-main)] bg-transparent border border-[var(--border-soft)]"
-              : "inline-flex items-center px-3 py-2 rounded-lg font-semibold text-[var(--text-main)] bg-[rgba(140,43,238,0.22)] border border-[rgba(169,91,242,0.42)]"
-          }
+          className={task.completed ? outlineButtonClass : primarySoftButtonClass}
           onClick={() => onToggle(task.id)}
         >
           {task.completed ? "Mark Active" : "Mark Done"}

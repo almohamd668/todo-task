@@ -11,6 +11,9 @@ type TaskListProps = {
   onCreate: () => void;
 };
 
+const primaryButtonClass =
+  "relative inline-flex overflow-hidden rounded-[10px] border-0 bg-[linear-gradient(90deg,var(--color-primary),var(--color-primary-strong))] px-[13px] py-[9px] font-semibold text-white shadow-[0_0_20px_rgba(140,43,238,0.45)] transition duration-200 ease-out hover:-translate-y-px active:translate-y-0 after:pointer-events-none after:absolute after:-bottom-0.5 after:-left-[30%] after:-top-0.5 after:w-[28%] after:skew-x-[-24deg] after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] after:content-[''] after:transition-transform after:duration-700 hover:after:translate-x-[420%]";
+
 export function TaskList({
   tasks,
   activeFilter,
@@ -22,15 +25,10 @@ export function TaskList({
 
   if (tasks.length === 0) {
     return (
-      <div className="p-6 border-2 border-dashed rounded-xl text-center bg-[var(--bg-soft)] border-[rgba(169,91,242,0.5)]">
-        <p className="text-[1.05rem] mb-1">No tasks in this filter yet</p>
-        <p className="text-sm text-[var(--text-muted)] mb-3">Create a new task to start tracking your workflow.</p>
-        <button
-          type="button"
-          className="group relative inline-flex items-center px-3 py-2 rounded-lg font-semibold cursor-pointer transition-transform duration-150 hover:-translate-y-1 active:translate-y-0 text-white bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] shadow-[0_0_20px_rgba(140,43,238,0.45)]"
-          onClick={onCreate}
-        >
-          <span className="absolute inset-y-[-2px] left-[-30%] w-[28%] transform -skew-x-24 bg-gradient-to-r from-transparent via-[rgba(255,255,255,0.35)] to-transparent transition-transform duration-700 group-hover:translate-x-[420%]" aria-hidden />
+      <div className="rounded-2xl border border-dashed border-[rgba(169,91,242,0.5)] bg-white/[0.02] p-6 text-center">
+        <p className="mb-1.5 mt-0 text-[1.05rem]">No tasks in this filter yet</p>
+        <p className="mb-3.5 mt-0 text-text-muted">Create a new task to start tracking your workflow.</p>
+        <button type="button" className={primaryButtonClass} onClick={onCreate}>
           Add New Task
         </button>
       </div>
@@ -41,7 +39,7 @@ export function TaskList({
     <AnimatePresence mode="wait">
       <motion.div
         key={activeFilter}
-        className="task-grid"
+        className="mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
         initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}

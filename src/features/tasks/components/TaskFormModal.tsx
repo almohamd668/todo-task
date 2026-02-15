@@ -8,6 +8,18 @@ type TaskFormModalProps = {
   onSubmit: (input: NewTaskInput) => boolean;
 };
 
+const secondaryButtonClass =
+  "rounded-[10px] border border-border-soft bg-white/[0.04] px-[13px] py-[9px] font-semibold text-[#cfc3e7] transition duration-200 ease-out hover:-translate-y-px active:translate-y-0 max-[420px]:w-full";
+
+const primaryButtonClass =
+  "relative overflow-hidden rounded-[10px] border-0 bg-[linear-gradient(90deg,var(--color-primary),var(--color-primary-strong))] px-[13px] py-[9px] font-semibold text-white shadow-[0_0_20px_rgba(140,43,238,0.45)] transition duration-200 ease-out hover:-translate-y-px active:translate-y-0 max-[420px]:w-full after:pointer-events-none after:absolute after:-bottom-0.5 after:-left-[30%] after:-top-0.5 after:w-[28%] after:skew-x-[-24deg] after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent)] after:content-[''] after:transition-transform after:duration-700 hover:after:translate-x-[420%]";
+
+const iconButtonClass =
+  "rounded-lg border border-border-soft bg-transparent px-[9px] py-[6px] text-[#c7b8e1] transition duration-200 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
+
+const fieldInputBaseClass =
+  "w-full rounded-[10px] border border-border-soft bg-black/25 px-3 py-[11px] text-[0.95rem] text-text-main transition duration-200 ease-out placeholder:text-text-muted focus:border-[rgba(140,43,238,0.8)] focus:shadow-[0_0_14px_rgba(140,43,238,0.28)] focus:outline-none max-[420px]:text-[0.86rem]";
+
 export function TaskFormModal({ open, onClose, onSubmit }: TaskFormModalProps) {
   const reduceMotion = useReducedMotion();
   const [title, setTitle] = useState("");
@@ -41,7 +53,7 @@ export function TaskFormModal({ open, onClose, onSubmit }: TaskFormModalProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-40 grid place-items-center bg-[rgba(10,6,16,0.82)] backdrop-blur-sm p-4"
+          className="fixed inset-0 z-40 grid place-items-center bg-[rgba(10,6,16,0.82)] p-[14px] backdrop-blur-[4px]"
           role="dialog"
           aria-modal="true"
           onClick={onClose}
@@ -51,21 +63,23 @@ export function TaskFormModal({ open, onClose, onSubmit }: TaskFormModalProps) {
           transition={{ duration: reduceMotion ? 0 : 0.2 }}
         >
           <motion.div
-            className="w-full max-w-[760px] border border-[var(--border-soft)] rounded-xl bg-[var(--bg-panel)] shadow-[0_14px_38px_rgba(0,0,0,0.45)] max-h-[calc(100dvh-28px)] overflow-y-auto"
+            className="max-h-[calc(100dvh-28px)] w-full max-w-[760px] overflow-y-auto rounded-[18px] border border-border-soft bg-bg-panel shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
             onClick={(event) => event.stopPropagation()}
             initial={reduceMotion ? false : { opacity: 0, y: 20, scale: 0.96 }}
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
             transition={{ duration: reduceMotion ? 0 : 0.24 }}
           >
-            <div className="px-5 py-4 border-b border-[var(--border-soft)] flex justify-between items-center">
+            <div className="flex items-center justify-between border-b border-border-soft px-5 py-[18px] max-[420px]:px-[14px] max-[420px]:py-[14px]">
               <div>
-                <p className="m-0 mb-1 text-xs uppercase tracking-wider text-[var(--text-muted)]">Add Task</p>
-                <h3 className="m-0 text-xl">Add New Task</h3>
+                <p className="m-0 mb-1 text-[0.7rem] uppercase tracking-[0.07em] text-text-muted max-[420px]:text-[0.62rem]">
+                  Add Task
+                </p>
+                <h3 className="m-0 text-[1.4rem] max-[420px]:text-[1.1rem]">Add New Task</h3>
               </div>
               <button
                 type="button"
-                className="border border-[var(--border-soft)] rounded-md px-2 py-1 bg-transparent text-[var(--text-muted)] cursor-pointer"
+                className={iconButtonClass}
                 onClick={onClose}
                 aria-label="Close add task modal"
               >
@@ -73,9 +87,14 @@ export function TaskFormModal({ open, onClose, onSubmit }: TaskFormModalProps) {
               </button>
             </div>
 
-            <form className="p-5 flex flex-col gap-4 overflow-y-auto" onSubmit={handleSubmit} noValidate>
-              <div className="field-group">
-                <label htmlFor="task-title"> Title</label>
+            <form className="flex flex-col gap-4 overflow-y-auto p-5" onSubmit={handleSubmit} noValidate>
+              <div>
+                <label
+                  htmlFor="task-title"
+                  className="mb-1.5 block font-medium max-[420px]:text-[0.86rem]"
+                >
+                  Title
+                </label>
                 <input
                   id="task-title"
                   type="text"
@@ -85,33 +104,33 @@ export function TaskFormModal({ open, onClose, onSubmit }: TaskFormModalProps) {
                     if (error) setError("");
                   }}
                   placeholder="Enter task title..."
-                  className={
-                    error
-                      ? "w-full border rounded-lg bg-[rgba(0,0,0,0.25)] text-[var(--text-main)] px-3 py-2 text-sm font-inherit border-[rgba(239,68,68,0.72)]"
-                      : "w-full border rounded-lg bg-[rgba(0,0,0,0.25)] text-[var(--text-main)] px-3 py-2 text-sm font-inherit focus:outline-none focus:border-[rgba(140,43,238,0.8)] focus:shadow-[0_0_14px_rgba(140,43,238,0.28)]"
-                  }
+                  className={`${fieldInputBaseClass} ${error ? "border-[rgba(239,68,68,0.72)]" : ""}`}
                 />
-                {error && <p className="text-[#ff9f9f] mt-1 text-sm">{error}</p>}
+                {error && <p className="mt-1.5 text-[0.85rem] text-[#ff9f9f]">{error}</p>}
               </div>
 
-              <div className="field-group">
-                <label htmlFor="task-description">Description</label>
+              <div>
+                <label
+                  htmlFor="task-description"
+                  className="mb-1.5 block font-medium max-[420px]:text-[0.86rem]"
+                >
+                  Description
+                </label>
                 <textarea
                   id="task-description"
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
                   placeholder="Enter task description..."
                   rows={5}
-                  className="w-full border rounded-lg bg-[rgba(0,0,0,0.25)] text-[var(--text-main)] px-3 py-2 text-sm font-inherit resize-y min-h-[120px]"
+                  className={`${fieldInputBaseClass} min-h-[120px] resize-y`}
                 />
               </div>
 
-              <div className="flex justify-end gap-2 mt-1">
-                <button type="button" className="text-[var(--text-main)] bg-transparent border border-[var(--border-soft)] px-3 py-2 rounded-lg font-semibold" onClick={onClose}>
+              <div className="mt-1 flex justify-end gap-2.5 max-[420px]:flex-col">
+                <button type="button" className={secondaryButtonClass} onClick={onClose}>
                   Cancel
                 </button>
-                <button type="submit" className="group relative inline-flex items-center px-3 py-2 rounded-lg font-semibold cursor-pointer text-white bg-gradient-to-r from-[var(--primary)] to-[var(--primary-strong)] shadow-[0_0_20px_rgba(140,43,238,0.45)]">
-                  <span className="absolute inset-y-[-2px] left-[-30%] w-[28%] transform -skew-x-24 bg-gradient-to-r from-transparent via-[rgba(255,255,255,0.35)] to-transparent transition-transform duration-700 group-hover:translate-x-[420%]" aria-hidden />
+                <button type="submit" className={primaryButtonClass}>
                   Create Task
                 </button>
               </div>

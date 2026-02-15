@@ -12,26 +12,34 @@ const filters: Array<{ value: TaskFilter; label: string; statKey: keyof TaskStat
   { value: "completed", label: "Completed", statKey: "completed" },
 ];
 
+const filterTabBaseClass =
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[9px] border-0 bg-transparent px-2.5 py-[7px] font-medium text-text-muted transition duration-150 ease-out hover:text-text-main focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
+
+const filterTabActiveClass =
+  "bg-[rgba(140,43,238,0.26)] text-text-main shadow-[0_0_14px_rgba(140,43,238,0.24)]";
+
 export function TaskFilterTabs({ activeFilter, onChange, stats }: TaskFilterTabsProps) {
   return (
-    <div className="inline-flex gap-2 border border-[var(--border-soft)] rounded-xl p-1 bg-[rgba(0,0,0,0.2)] overflow-x-auto max-w-full" role="tablist" aria-label="Task filter">
+    <div
+      className="inline-flex max-w-full gap-1.5 overflow-x-auto rounded-xl border border-border-soft bg-black/20 p-1"
+      role="tablist"
+      aria-label="Task filter"
+    >
       {filters.map((filter) => {
         const isActive = activeFilter === filter.value;
         return (
           <button
             key={filter.value}
             type="button"
-            className={
-              isActive
-                ? "rounded-lg px-3 py-1 cursor-pointer text-[var(--text-main)] inline-flex items-center gap-1 font-medium transition-colors duration-150 bg-[rgba(140,43,238,0.26)] shadow-[0_0_14px_rgba(140,43,238,0.24)]"
-                : "rounded-lg px-3 py-1 cursor-pointer text-[var(--text-muted)] inline-flex items-center gap-1 font-medium transition-colors duration-150 hover:text-[var(--text-main)]"
-            }
+            className={`${filterTabBaseClass} ${isActive ? filterTabActiveClass : ""}`}
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(filter.value)}
           >
             <span>{filter.label}</span>
-            <span className="min-w-[22px] rounded-full text-[0.72rem] text-center px-1 bg-[rgba(255,255,255,0.08)]">{stats[filter.statKey]}</span>
+            <span className="min-w-[22px] rounded-full bg-white/10 px-1.5 py-px text-center text-[0.72rem]">
+              {stats[filter.statKey]}
+            </span>
           </button>
         );
       })}
